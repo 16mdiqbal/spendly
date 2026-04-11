@@ -63,4 +63,14 @@ expense-tracker/
 
 ## Current Status
 
-This project is under active development. The database layer and authentication system are not yet implemented. Several routes (`/logout`, `/profile`, `/expenses/add`, edit, delete) are stubs pending implementation.
+This project is under active development.
+
+**Completed:**
+- Database layer (`get_db`, `init_db`, `seed_db`) with SQLite
+- Demo user and sample expense data seeded on startup
+- Landing page, login, and register pages
+
+**Pending:**
+- Authentication system (`/logout`, `/profile`)
+- Expense management (`/expenses/add`, edit, delete)
+- Dashboard with spending summaries
