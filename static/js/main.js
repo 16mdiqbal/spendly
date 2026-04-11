@@ -39,3 +39,27 @@
         if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
     });
 }());
+
+// ------------------------------------------------------------------ //
+// Password visibility toggle                                          //
+// ------------------------------------------------------------------ //
+
+(function () {
+    document.querySelectorAll('.password-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = btn.parentElement.querySelector('.form-input');
+            var eyeOpen = btn.querySelector('.eye-open');
+            var eyeClosed = btn.querySelector('.eye-closed');
+
+            if (input.type === 'password') {
+                input.type = 'text';
+                eyeOpen.style.display = 'none';
+                eyeClosed.style.display = '';
+            } else {
+                input.type = 'password';
+                eyeOpen.style.display = '';
+                eyeClosed.style.display = 'none';
+            }
+        });
+    });
+}());

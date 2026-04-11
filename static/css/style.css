@@ -505,6 +505,32 @@ a { color: inherit; text-decoration: none; }
 
 .form-input::placeholder { color: var(--ink-faint); }
 
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-input {
+    padding-right: 2.75rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.625rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle:hover {
+    color: var(--ink-soft);
+}
+
 .btn-submit {
     width: 100%;
     padding: 0.7rem;
