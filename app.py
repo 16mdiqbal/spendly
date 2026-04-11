@@ -1,10 +1,6 @@
-<<<<<<< Updated upstream
-from flask import Flask, render_template
-=======
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash
 from database.db import get_db, init_db, seed_db
->>>>>>> Stashed changes
 
 app = Flask(__name__)
 app.secret_key = "spendly-dev-secret-key"
@@ -96,4 +92,7 @@ def delete_expense(id):
 
 
 if __name__ == "__main__":
+    with app.app_context():
+        init_db()
+        seed_db()
     app.run(debug=True, port=5001)
