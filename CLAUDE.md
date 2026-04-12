@@ -91,7 +91,7 @@ All tokens are CSS variables defined in `style.css` — always use these, never 
 - [x] Step 01 — Database setup (`database/db.py`: `get_db`, `init_db`, `seed_db`)
 - [x] Step 02 — Registration (form, DB insert, session set on success)
 - [x] Step 03 — Login & logout (login POST handler, session management, logout clears session)
-- [ ] Step 04 — Profile page (view and edit account details)
+- [x] Step 04 — Profile page (view and edit account details)
 - [ ] Step 05 — Dashboard (monthly spending summary, category breakdown)
 - [ ] Step 06 — Expense filters (filter expense list by date range)
 - [ ] Step 07 — Add expense (form, DB insert)
