@@ -87,7 +87,9 @@ a { color: inherit; text-decoration: none; }
 
 .brand-icon {
     color: var(--accent);
-    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .brand-name { color: var(--ink); }
@@ -112,6 +114,60 @@ a { color: inherit; text-decoration: none; }
 }
 
 .nav-cta:hover { background: var(--accent) !important; }
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.nav-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-links .nav-sign-out {
+    display: flex;
+    align-items: center;
+    color: var(--danger);
+    transition: opacity 0.2s;
+    padding: 0.25rem;
+    position: relative;
+}
+
+.nav-links .nav-sign-out:hover { opacity: 0.75; }
+
+.nav-links .nav-sign-out::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+}
+
+.nav-links .nav-sign-out:hover::after { opacity: 1; }
 
 /* ------------------------------------------------------------------ */
 /* Main                                                                */

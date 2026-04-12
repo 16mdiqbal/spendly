@@ -1,9 +1,19 @@
 from flask import Flask, render_template, request, redirect, url_for, session
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from database.db import get_db, init_db, seed_db
 
 app = Flask(__name__)
 app.secret_key = "spendly-dev-secret-key"
+
+
+@app.context_processor
+def inject_current_user():
+    user = None
+    if session.get("user_id"):
+        db = get_db()
+        user = db.execute("SELECT id, name FROM users WHERE id = ?", (session["user_id"],)).fetchone()
+        db.close()
+    return {"current_user": user}
 
 
 # ------------------------------------------------------------------ #
@@ -51,9 +61,28 @@ def register():
     return redirect(url_for("landing"))
 
 
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    if request.method == "GET":
+        return render_template("login.html")
+
+    email = request.form.get("email", "").strip()
+    password = request.form.get("password", "")
+
+    if not email or not password:
+        return render_template("login.html", error="All fields are required.", email=email)
+
+    db = get_db()
+    row = db.execute("SELECT id, password_hash FROM users WHERE email = ?", (email,)).fetchone()
+
+    if row is None or not check_password_hash(row["password_hash"], password):
+        db.close()
+        return render_template("login.html", error="Invalid email or password.", email=email)
+
+    session["user_id"] = row["id"]
+    db.close()
+
+    return redirect(url_for("landing"))
 
 
 # ------------------------------------------------------------------ #
@@ -72,7 +101,8 @@ def privacy():
 
 @app.route("/logout")
 def logout():
-    return "Logout — coming in Step 3"
+    session.clear()
+    return redirect(url_for("login"))
 
 
 @app.route("/profile")
