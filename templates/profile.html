@@ -8,38 +8,51 @@
     <div class="auth-container">
 
         <div class="auth-header">
-            <h1 class="auth-title">Your Profile</h1>
-            <p class="auth-subtitle">Manage your account details</p>
+            <div class="profile-avatar-lg">{{ user['name'][0] | upper }}</div>
+            <h1 class="auth-title">{{ user['name'] }}</h1>
+            <p class="auth-subtitle">Member since {{ user['created_at'] | format_date }}</p>
         </div>
 
+        <!-- Account Details -->
+        <p class="profile-section-label">Account Details</p>
         <div class="auth-card">
-            {% if error %}
-            <div class="auth-error">{{ error }}</div>
+            {% if account_error %}
+            <div class="auth-error">{{ account_error }}</div>
             {% endif %}
-            {% if success %}
-            <div class="auth-success">{{ success }}</div>
+            {% if account_success %}
+            <div class="auth-success">{{ account_success }}</div>
             {% endif %}
 
             <form method="POST" action="/profile">
+                <input type="hidden" name="form" value="account">
                 <div class="form-group">
                     <label for="name">Full name</label>
                     <input type="text" id="name" name="name"
-                           class="form-input" placeholder="Your full name"
+                           class="form-input"
                            value="{{ name if name is defined else user['name'] }}">
                 </div>
                 <div class="form-group">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email"
-                           class="form-input" placeholder="Your email address"
+                           class="form-input"
                            value="{{ email if email is defined else user['email'] }}">
                 </div>
+                <button type="submit" class="btn-submit">Save changes</button>
+            </form>
+        </div>
 
-                <hr style="border:none; border-top:1px solid var(--border); margin: 1.5rem 0;">
+        <!-- Change Password -->
+        <p class="profile-section-label">Change Password</p>
+        <div class="auth-card">
+            {% if password_error %}
+            <div class="auth-error">{{ password_error }}</div>
+            {% endif %}
+            {% if password_success %}
+            <div class="auth-success">{{ password_success }}</div>
+            {% endif %}
 
-                <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:1.25rem;">
-                    Leave the password fields blank to keep your current password.
-                </p>
-
+            <form method="POST" action="/profile">
+                <input type="hidden" name="form" value="password">
                 <div class="form-group">
                     <label for="current_password">Current password</label>
                     <div class="password-wrapper">
@@ -91,12 +104,30 @@
                         </button>
                     </div>
                 </div>
-
-                <button type="submit" class="btn-submit">Save changes</button>
+                <button type="submit" class="btn-submit">Update password</button>
             </form>
         </div>
 
-        <p class="auth-switch">Member since {{ user['created_at'][:10] }}</p>
+        <!-- Danger Zone -->
+        <p class="profile-section-label">Danger Zone</p>
+        <div class="auth-card danger-card">
+            {% if delete_error %}
+            <div class="auth-error">{{ delete_error }}</div>
+            {% endif %}
+
+            <p class="danger-description">
+                Permanently delete your account and all associated expenses.
+                This action cannot be undone.
+            </p>
+            <form method="POST" action="/profile/delete">
+                <div class="form-group">
+                    <label for="delete_password">Confirm your password</label>
+                    <input type="password" id="delete_password" name="password"
+                           class="form-input" placeholder="Enter your password to confirm">
+                </div>
+                <button type="submit" class="btn-danger">Delete my account</button>
+            </form>
+        </div>
 
     </div>
 </section>
