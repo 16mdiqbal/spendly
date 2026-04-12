@@ -1,6 +1,7 @@
 venv/
 CLAUDE.local.md
 expense_tracker.db
+spendly.db
 __pycache__/
 *.pyc
 *.pyo
