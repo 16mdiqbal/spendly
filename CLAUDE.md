@@ -86,16 +86,28 @@ All tokens are CSS variables defined in `style.css` — always use these, never 
 - All routes must go in `app.py` — do not create separate blueprint files unless explicitly asked
 - Currency is always Indian Rupee (₹) — never use `$` or other symbols anywhere in templates or code
 
-## Implementation Status
+## Roadmap
 
-The database layer (`database/db.py`) and auth system are not yet implemented — no `flask.session` usage exists anywhere.
+- [x] Step 01 — Database setup (`database/db.py`: `get_db`, `init_db`, `seed_db`)
+- [x] Step 02 — Registration (form, DB insert, session set on success)
+- [ ] Step 03 — Login & logout (login POST handler, session management, logout clears session)
+- [ ] Step 04 — Profile page (view and edit account details)
+- [ ] Step 05 — Dashboard (monthly spending summary, category breakdown)
+- [ ] Step 06 — Expense filters (filter expense list by date range)
+- [ ] Step 07 — Add expense (form, DB insert)
+- [ ] Step 08 — Edit expense (form, DB update)
+- [ ] Step 09 — Delete expense (confirmation, DB delete)
+
+Mark steps complete by changing `- [ ]` to `- [x]` after implementation.
+
+## Implementation Status
 
 Stub routes (return plain strings):
 
-- `GET /logout` — Step 3
-- `GET /profile` — Step 4
-- `GET/POST /expenses/add` — Step 7
-- `GET/POST /expenses/<id>/edit` — Step 8
-- `POST /expenses/<id>/delete` — Step 9
+- `GET /logout` — Step 03
+- `GET /profile` — Step 04
+- `GET/POST /expenses/add` — Step 07
+- `GET/POST /expenses/<id>/edit` — Step 08
+- `POST /expenses/<id>/delete` — Step 09
 
-When implementing `get_db()`: enable `row_factory = sqlite3.Row` and `PRAGMA foreign_keys = ON`.
+`GET /login` renders the template but has no POST handler — implement in Step 03.
