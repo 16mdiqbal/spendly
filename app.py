@@ -109,9 +109,95 @@ def logout():
     return redirect(url_for("login"))
 
 
-@app.route("/profile")
+@app.route("/profile", methods=["GET", "POST"])
 def profile():
-    return "Profile page — coming in Step 4"
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    if request.method == "GET":
+        db = get_db()
+        user = db.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (session["user_id"],)
+        ).fetchone()
+        db.close()
+        return render_template("profile.html", user=user)
+
+    # POST — parse inputs
+    name_input  = request.form.get("name", "").strip()
+    email_input = request.form.get("email", "").strip()
+    current_pw  = request.form.get("current_password", "")
+    new_pw      = request.form.get("new_password", "")
+    confirm_pw  = request.form.get("confirm_password", "")
+
+    db = get_db()
+    user = db.execute(
+        "SELECT id, name, email, password_hash, created_at FROM users WHERE id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    changes_made = False
+
+    # --- Name ---
+    if name_input and name_input != user["name"]:
+        db.execute("UPDATE users SET name = ? WHERE id = ?",
+                   (name_input, session["user_id"]))
+        changes_made = True
+
+    # --- Email ---
+    if email_input and email_input != user["email"]:
+        conflict = db.execute(
+            "SELECT id FROM users WHERE email = ? AND id != ?",
+            (email_input, session["user_id"])
+        ).fetchone()
+        if conflict:
+            db.close()
+            return render_template("profile.html", user=user,
+                                   error="That email is already in use.",
+                                   name=name_input, email=email_input)
+        db.execute("UPDATE users SET email = ? WHERE id = ?",
+                   (email_input, session["user_id"]))
+        changes_made = True
+
+    # --- Password ---
+    if new_pw:
+        if not current_pw:
+            db.close()
+            return render_template("profile.html", user=user,
+                                   error="Enter your current password to set a new one.",
+                                   name=name_input, email=email_input)
+        if not check_password_hash(user["password_hash"], current_pw):
+            db.close()
+            return render_template("profile.html", user=user,
+                                   error="Current password is incorrect.",
+                                   name=name_input, email=email_input)
+        if len(new_pw) < 8:
+            db.close()
+            return render_template("profile.html", user=user,
+                                   error="New password must be at least 8 characters.",
+                                   name=name_input, email=email_input)
+        if new_pw != confirm_pw:
+            db.close()
+            return render_template("profile.html", user=user,
+                                   error="New passwords do not match.",
+                                   name=name_input, email=email_input)
+        db.execute("UPDATE users SET password_hash = ? WHERE id = ?",
+                   (generate_password_hash(new_pw), session["user_id"]))
+        changes_made = True
+
+    # --- Commit or no-op ---
+    if changes_made:
+        db.commit()
+        user = db.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (session["user_id"],)
+        ).fetchone()
+        db.close()
+        return render_template("profile.html", user=user,
+                               success="Your profile has been updated.")
+
+    db.close()
+    return render_template("profile.html", user=user, success="No changes made.")
 
 
 @app.route("/expenses/add")
